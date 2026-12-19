@@ -1,0 +1,33 @@
+.choices{display:grid;gap:8px;margin-top:20px}.choices button{text-align:left;border-radius:3px;border-color:#345260;background:#122b37;padding:13px 16px;color:#deeaed;font:700 14px system-ui;letter-spacing:.065em}.choices button:hover,.choices button:focus-visible{background:#274751;border-color:#81eae6}.choices #continue,#continue[hidden]+button,#goOn,#erase{background:#88efeb;color:#07232c;border-color:#9efefa}.choices #continue:hover,#continue[hidden]+button:hover,#goOn:hover{background:#c0fffb}.choices button:focus-visible{outline-offset:2px}.choices button span{display:block;font:600 12px monospace;letter-spacing:0;margin-top:4px}#storage,#saveStatus{font:600 12px monospace;color:#adc8d1;margin-top:18px;letter-spacing:.045em}
+#breakMenu,#prefs,#confirmNew{width:min(410px,94vw)}#manual{width:min(550px,95vw)}#manual p,#confirmNew p{color:#c1d7df;line-height:1.55}#fieldGuide>div,#prefs label{display:flex;align-items:center;gap:15px;border-top:1px solid #31505f;padding:10px 0;color:#deeaed;font-size:14px;line-height:1.45}#fieldGuide i{flex:none;width:60px;height:52px;background-image:url(stills/1.webp);background-size:816px auto;border-radius:4px}#prefs .archiveHead{margin-bottom:18px}#prefs label{justify-content:space-between;cursor:pointer}#prefs input{accent-color:#62e8e2;width:21px;height:21px}#prefs #volume{width:46%}#prefs output{width:4ch}#fullscreen{width:100%;margin-top:14px}#pause{font-family:inherit;font-weight:800}#report article{width:min(620px,95vw)}#report button{padding-inline:10px}.contrast canvas{filter:contrast(1.22) brightness(1.09)}.contrast button,.contrast dialog{border-color:#dbffff}.contrast .keys,.contrast #units,.contrast #expose,.contrast #storage,.contrast small{color:white}.still button:active{transform:none}
+@media(max-width:900px){header small{letter-spacing:0}header{gap:4px}#pause,#retry{padding-inline:6px}}
+@media(max-height:620px){header{flex-wrap:wrap}header small{order:5;width:100%;text-align:center}}
+/* Title screen only. Keep the renderer at its native projection and crop the perimeter. */
+.lobby{display:block;overflow:hidden;height:100dvh;background:#081822}
+.lobby main{position:fixed;inset:0;width:100%;overflow:hidden;pointer-events:none}
+.lobby main>:not(canvas),#home>.kicker,#storage{display:none}
+.lobby main canvas{position:absolute;inset:0 auto auto 0;width:max(104vw,188.38dvh);height:auto;aspect-ratio:1920/1060;transform:var(--frame);will-change:transform}
+.lobby main:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse max(400px,55vw) 87dvh at 0 100%,#020c14fa 2%,#04131ef2 30%,#04121cd4 47%,#05152380 64%,transparent 89%)}
+#home{position:fixed;z-index:1;left:max(5vw,22px);bottom:max(6dvh,env(safe-area-inset-bottom));max-width:90vw;text-shadow:0 2px 6px #02111d}
+#home h1{font:italic 950 min(13.4vw,9.2dvh,102px)/.95 Arial;letter-spacing:-.063em;white-space:nowrap;color:white;margin-left:-.04em}
+#home p{margin:1.1dvh 0 3.5dvh;color:#eff9fc;font:500 clamp(13px,min(3.7vw,2.15dvh),22px)/1.32 system-ui;letter-spacing:.018em}
+#home .choices{margin:0;display:flex;flex-direction:column;align-items:start;gap:min(.9dvh,10px)}
+#home .choices button{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;text-shadow:0 1px 4px #03101c;min-height:min(5.65dvh,64px);width:clamp(226px,23vw,365px);font:850 clamp(15px,min(4.5vw,2.4dvh),26px)/1.12 system-ui;letter-spacing:.065em;color:white;background:none;padding:0 10px 0 0;border:none;outline:none;transition:padding-left .135s ease-out,transform .1s;transform-origin:20% center}
+#home button:before,#home button:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;clip-path:polygon(0 0,100% 0,calc(100% - 17px) 100%,0 100%)}
+#home button:before{background:linear-gradient(102deg,#45ffca,#25f4db 66%,#19dece);transform:scaleX(0);transform-origin:left}
+#home .choices button.selected{color:#03212c;text-shadow:none;padding-left:.85em;transition:padding-left .13s ease-out,transform .1s,color 0s .054s}
+#home .choices button.selected:before{transform:scaleX(1);animation:expand .145s cubic-bezier(.16,.75,.24,1)}
+#home .choices button.selected:after{background:linear-gradient(110deg,transparent 44%,#fff9 50%,transparent 56%) 115% 0/240% 100% no-repeat;animation:sweep .195s ease-out forwards}
+#home .choices button:active{transform:scale(.967)}#home .choices button:active:before{filter:brightness(1.28)}
+#home .choices button span{margin:0;color:inherit;letter-spacing:0;font:650 clamp(10px,1.45dvh,15px)/1.2 monospace}
+#home .choices #continue{width:max-content;min-width:min(226px,72vw);padding-right:26px}
+@keyframes expand{from{transform:scaleX(.01)}}@keyframes sweep{from{background-position:115% 0}to{background-position:-15% 0}}
+.still #home .choices button,.still #home .choices button.selected:before,.still #home .choices button.selected:after{animation:none;transition:none;transform:none}
+.still #home .choices button.selected:after{display:none}
+@media(max-aspect-ratio:1/1){#home{bottom:4dvh}#home .choices button{min-height:min(5.7dvh,54px)}#home p{margin-bottom:2.4dvh}.lobby main:after{background:radial-gradient(ellipse 90% 68% at 0 100%,#020d17fa 8%,#02111dec 43%,#02101aba 60%,transparent 91%)}}
+@media(max-height:530px){#home .choices button{min-height:8dvh}#home p{margin-bottom:2dvh}#home{bottom:4dvh}.lobby main:after{background:radial-gradient(ellipse 76% 108% at 0 100%,#02101afc 20%,#02101adb 55%,transparent 96%)}}
+#home button span{min-width:0;overflow-wrap:anywhere}#home button{max-width:100%}
+@media(max-aspect-ratio:1/1){#home .choices button{width:min(58vw,240px)}#home .choices #continue{min-width:0;width:min(65vw,275px);flex-direction:column;align-items:start;justify-content:center;gap:1px;padding-right:14px}#home h1{font-size:min(11.5vw,7.2dvh)}#home p{font-size:clamp(12px,3.25vw,17px)}}
+@media(max-height:530px){#home .choices{gap:1dvh}#home .choices button{font-size:14px}#home .choices button span{font-size:10px}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:8/5){#home{left:4vw;bottom:4dvh}#home h1{font-size:7.55dvh}#home p{margin:1dvh 0 2.5dvh}.lobby main:after{background:radial-gradient(ellipse 58vw 92dvh at 0 95%,#020c14f5 6%,#031321db 44%,#02121d88 68%,transparent 96%)}}
+@media(max-width:370px) and (max-height:550px){#home .choices button{min-height:6.6dvh;font-size:13px}#home .choices #continue{min-height:8.4dvh}#home h1{font-size:6.2dvh}#home p{margin:1dvh 0 1.5dvh}#home{bottom:2.5dvh}}

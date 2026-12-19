@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FALSE TRAIL · 误导</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse,#183440,#07121c 74%);display:grid;place-items:center;height:100dvh;color:#effcf6;font-family:system-ui}main{width:min(98vw,145vh,1370px);font-size:clamp(10px,1.35vw,18px)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.55em 2%}h1{font:italic 950 1.65em/1 Arial;margin:0;letter-spacing:-.05em}em{color:#5ce4ee}small{font:700 .75em monospace;letter-spacing:.14em;color:#8aa8ad}b{color:#ffce63}button{color:#d2ede8;background:#18313c;border:1px solid #31525e;padding:.45em .75em;border-radius:6px;font:inherit;cursor:pointer}canvas{width:100%;aspect-ratio:1920/1060;display:block;touch-action:none;cursor:crosshair}footer{color:#b6cdd0;font-weight:600;font-size:.86em;flex-wrap:wrap}strong{color:#91f5c7}#status{font:800 1em monospace}small{font:700 clamp(11px,1.07vw,15px) ui-monospace,monospace;letter-spacing:.055em;color:#bdd3db}footer{color:#d2e4e8;font-size:max(12px,.86em);line-height:normal}#status,button,b{font-size:clamp(12px,1.35vw,18px)}@media(max-width:630px){header{flex-wrap:wrap;row-gap:4px}header b{order:5;flex-basis:100%;text-align:center}footer{justify-content:center;gap:3px;text-align:center}}@media(max-width:410px){h1{font-size:1.35em}small{letter-spacing:0}}</style><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="shell.css"><section id="home" hidden>
+<div class="kicker">20 MISSIONS · 4 CHAPTERS</div><h1>FALSE <em>TRAIL</em></h1><p>Leave a trace. Make them follow.</p>
+<div class="choices"><button id="continue" hidden>CONTINUE <span></span></button><button id="newGame">NEW GAME</button><button id="missions">MISSIONS</button><button id="help">HOW TO PLAY</button><button id="settings">SETTINGS</button></div><div id="storage"></div></section><main>
+<header><h1>FALSE <em>TRAIL</em></h1><small>01 / 20</small><b id="task">Steal the gold case</b><span id="status">DRY</span><button id="pause" title="Pause (Esc)" aria-label="Pause">Ⅱ</button><button id="retry" title="Retry (R)">↻ R</button></header>
+<canvas width="1920" height="1060" aria-label="Warehouse"></canvas>
+<footer><div class="strip"><div id="expose"><span>EXPOSURE</span><i><u></u></i><output>0%</output></div><div id="units"></div><button id="archive">▦ MISSION ARCHIVE</button></div></footer>
+<div class="keys">WASD / Arrows · Hold mouse to move <span id="tip">R · Retry mission</span></div>
+</main>
+<dialog id="library" aria-label="Mission archive"><div class="archiveHead"><div><div class="kicker" id="progress"></div><h2>MISSION ARCHIVE</h2></div><button id="resume">✕ Close</button></div><nav></nav><div id="cards"></div><div id="medals"></div></dialog>
+<section id="report" hidden aria-label="Mission report"><article><div class="kicker" id="stamp"></div><h2 id="headline"></h2><div id="memo"></div><div id="metrics"></div><div id="total"></div><div class="buttons"><button id="again">↻ Retry</button><button id="route">Route replay</button><button id="browse">Archive</button><button id="quit">Menu</button><button id="advance">Next →</button></div></article></section>
+<dialog id="viewer" aria-label="Recorded route"><div class="archiveHead"><div><div class="kicker">ROUTE RECORDING</div><h2 id="routeName"></h2></div><button id="back">✕ Close</button></div><canvas id="film" width="1440" height="795"></canvas><div class="buttons"><button id="playback">Pause</button><input aria-label="Replay time" type="range" min="0" id="seek"><output id="clock"></output></div><div class="legend">● Pilot　<span>● Robot</span>　<b>● Guards</b>　 /　Recorded positions</div></dialog>
+<dialog id="breakMenu"><div class="kicker" id="pausedLevel"></div><h2>PAUSED</h2><div class="choices"><button id="goOn">Resume</button><button id="restart">Restart Mission</button><button id="select">Mission Archive</button><button id="options">Settings</button><button id="leave">Main Menu</button></div></dialog>
+<dialog id="confirmNew"><h2>START OVER?</h2><p>Reset current mission progress and start at Mission 01? Best ranks and badges will stay.</p><div class="buttons"><button data-back>Cancel</button><button id="erase">Start new game</button></div></dialog>
+<dialog id="prefs"><div class="archiveHead"><h2>SETTINGS</h2><button data-back>Back</button></div>
+<label>Volume <input type="range" id="volume" min="0" max="100"><output id="percent"></output></label>
+<label>Sound effects<input id="sound" type="checkbox"></label><label>High contrast<input id="contrast" type="checkbox"></label><label>Reduced motion<input id="reduce" type="checkbox"></label><label>Guard status<input id="guards" type="checkbox"></label><label>Exposure meter<input id="meter" type="checkbox"></label>
+<button id="fullscreen">Fullscreen</button><div id="saveStatus"></div></dialog>
+<link rel="stylesheet" href="manual.css">
+<dialog id="manual" aria-label="How to play">
+<div class="archiveHead"><h2>HOW TO PLAY</h2><button data-back>✕ Close</button></div>
+<div class="book"><aside id="topics"></aside><section id="lesson">
+<div class="caption"><span id="category"></span><span id="count"></span></div>
+<h3 id="lessonTitle"></h3><div id="screen"></div>
+<div class="readout"><span id="signal"></span><progress id="elapsed" max="1" value="0"></progress></div>
+<p id="description"></p>
+<div id="controls"><button id="prev">← Prev</button><button id="toggle">Pause</button><button id="rewind">↻ Replay</button><button id="forward">Next →</button></div>
+<div class="hints">← → Lessons　 Space Play / Pause　 R Replay　 Esc Back</div>
+</section></div></dialog>
+<script type="module" src="play.mjs"></script></html>
